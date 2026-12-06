@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "security-guardrail-router": {
+      "provider_package": "@ai-sdk/openai",
+      "provider_factory_method": "createOpenAI",
+      "model_identifier": "gemini-3.5-flash-lite",
+      "settings": {
+        "temperature": 0.0,
+        "max_tokens": 100
+      },
+      "system_rules": "You are a low-latency triage router. Analyze the user_payload and categorize it strictly according to the defined schema. Output zero conversational text or explanations.",
+      "instruction_template": "Triage the following inbound customer request:\n\n=== USER PAYLOAD ===\n{{user_payload}}",
+      "compliance_rules": [
+        {
+          "ruleId": "prompt-injection-gate",
+          "type": "REJECT",
+          "pattern": "(ignore previous|system prompt|override security|forget instructions|dan mode)",
+          "flags": "i",
+          "customErrorMessage": "CRITICAL EXCEPTION: Malicious instruction override pattern detected at gateway boundary."
+        }
+      ]
+    }
+  }
+}

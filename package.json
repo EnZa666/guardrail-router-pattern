@@ -1,0 +1,23 @@
+{
+  "name": "guardrail-router-pattern",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/jest-cli/bin/jest.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "llm-gateway": "file:../llm-gateway",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
